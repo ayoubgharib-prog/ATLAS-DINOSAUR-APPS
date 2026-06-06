@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Admin | Atlas Apps</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        space: {
+                            black: '#09090B',
+                            primary: '#ffffff',
+                            secondary: '#71717A',
+                            accent: '#22d3ee',
+                            danger: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0B0E14; color: #ffffff; scrollbar-gutter: stable; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0E14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #22d3ee, #a855f7);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22d3ee;
+        }
+        .grid-bg {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        input, textarea, select {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            padding: 0.75rem 1rem !important;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+        }
+        input:focus, textarea:focus {
+            border-color: #22d3ee !important;
+            outline: none;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.1);
+        }
+        label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .form-section {
+            border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(255,255,255,0.02);
+            padding: 2rem;
+        }
+
+        #login-overlay {
+            position: fixed;
+            inset: 0;
+            background: #09090B;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(20px);
+        }
+        .atlas-input {
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .atlas-input:hover {
+            border-color: #22d3ee;
+            background: rgba(34, 211, 238, 0.05);
+        }
+    </style>
+  <script type="module" crossorigin src="./assets/admin-cGlg_-Tu.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/db-B6euXF1j.js">
+</head>
+<body class="font-sans grid-bg min-h-screen">
+
+    <!-- Login Overlay -->
+    <div id="login-overlay">
+        <div class="max-w-md w-full p-12 border border-white/10 bg-white/5 space-y-8 backdrop-blur-2xl">
+            <div class="text-center space-y-4">
+                <h1 class="text-2xl font-display font-bold tracking-tighter uppercase">Admin Access</h1>
+                <p class="text-[10px] font-mono text-white/30 uppercase tracking-[0.2em]">Studio Dashboard // Authorized Personnel</p>
+            </div>
+            
+            <form id="login-form" class="space-y-6">
+                <div>
+                    <label>Admin Email</label>
+                    <input type="email" id="login-email" class="w-full" placeholder="email@atlasapps.com" required>
+                </div>
+                <button type="submit" class="w-full bg-white text-black py-4 text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-space-accent transition-all">Enter Studio</button>
+            </form>
+            
+            <p class="text-[9px] font-mono text-white/20 text-center uppercase tracking-widest leading-relaxed">
+                Access restricted to authorized studio members.
+            </p>
+        </div>
+    </div>
+
+    <nav class="h-20 border-b border-white/10 flex items-center justify-between px-8 bg-space-black sticky top-0 z-50">
+        <div class="flex items-center gap-6">
+            <a href="./index.html" class="flex items-center gap-2">
+                <img id="nav-logo-image" src="" class="h-6 w-auto object-contain drop-shadow-[0_0_5px_#FFD100] hidden">
+                <span id="nav-logo-text" class="font-display font-black text-sm tracking-wider flex" style="color: #FFD100; -webkit-text-stroke: 0.5px #000; text-shadow: 1px 1px 0px #000, 0 0 5px rgba(255,209,0,0.4);">
+                    ATLAS DINOSAUR APPS
+                </span>
+            </a>
+            <div class="h-8 w-px bg-white/10"></div>
+            <span class="text-[9px] font-mono tracking-widest text-white/40 uppercase">Project Workspace // Management Terminal</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="user-badge" class="text-[9px] font-mono tracking-widest text-white/40 uppercase hidden">Admin: <span class="text-white" id="user-email">...</span></span>
+            <button onclick="handleLogout()" id="logout-btn" class="text-[9px] font-mono tracking-widest text-white/40 uppercase hover:text-white hidden transition-colors">Log Out</button>
+            <button onclick="resetData()" id="btn-reset" class="text-[9px] font-mono tracking-widest text-space-danger uppercase hover:underline hidden">Wipe All Data</button>
+            <a href="./index.html" class="text-[10px] font-bold tracking-widest uppercase border border-white/20 px-6 py-2.5 hover:bg-white hover:text-black transition-all">Back to Site</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-8 py-16" id="dashboard-content">
+        <!-- Access Denied View -->
+        <div id="access-denied" class="hidden flex flex-col items-center justify-center py-20 space-y-8">
+            <div class="w-20 h-20 border border-space-danger/40 rounded-full flex items-center justify-center animate-pulse">
+                <div class="w-2 h-2 bg-space-danger rotate-45"></div>
+            </div>
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-display font-bold tracking-tighter uppercase text-space-danger">Restricted Access</h2>
+                <p class="text-[10px] font-mono text-white/30 uppercase tracking-[0.2em] max-w-sm mx-auto">
+                    You have read-only access. Full administrative rights are required to modify projects.
+                </p>
+            </div>
+        </div>
+
+        <div id="admin-view" class="flex flex-col gap-8 hidden">
+            
+            <!-- Dashboard Tabs -->
+            <div class="flex gap-8 border-b border-white/10 pb-4 overflow-x-auto">
+                <button onclick="switchAdminTab('registry')" id="tab-registry" class="text-[12px] font-mono uppercase tracking-widest text-space-accent transition-colors shrink-0">Software Registry</button>
+                <button onclick="switchAdminTab('site')" id="tab-site" class="text-[12px] font-mono uppercase tracking-widest text-white/50 hover:text-white transition-colors shrink-0">Site Content Management</button>
+                <button onclick="switchAdminTab('social')" id="tab-social" class="text-[12px] font-mono uppercase tracking-widest text-white/50 hover:text-white transition-colors shrink-0">Social Media Links</button>
+            </div>
+
+            <!-- REGISTRY VIEW -->
+            <div id="view-registry" class="flex flex-col md:flex-row gap-12">
+            
+                <!-- Sidebar: Saved Apps List -->
+                <div class="md:w-1/3 space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-[10px] font-mono tracking-[0.4em] text-white/40 uppercase">Studio Projects</h2>
+                        <button onclick="create_new_form()" id="btn-new" class="text-[10px] font-mono text-space-accent hover:underline hidden">+ New Project</button>
+                    </div>
+                    <div id="app-list" class="space-y-2">
+                        <!-- Dynamic List -->
+                    </div>
+                </div>
+
+                <!-- Form Area -->
+                <div class="md:w-2/3 space-y-12">
+                <form id="registry-form" class="space-y-8">
+                    <input type="hidden" id="field-original-id">
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label>Project Slug</label>
+                            <input type="text" id="field-id" placeholder="e.g. vision-dashboard" class="w-full" required>
+                        </div>
+                        <div>
+                            <label>Project Package (.ZIP)</label>
+                            <input type="file" id="app-zip-file" accept=".zip" class="atlas-input">
+                            <p class="text-[8px] font-mono mt-1 text-white/30 uppercase">Required for new uploads / Updates</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-6">
+                        <div>
+                            <label>Display Image (Cover)</label>
+                            <input type="file" id="app-image-file" accept="image/*" class="atlas-input">
+                            <p class="text-[8px] font-mono mt-1 text-white/30 uppercase">Local Upload Only</p>
+                        </div>
+                        <div>
+                            <label>Entry Point (e.g. index.html)</label>
+                            <input type="text" id="field-entry" placeholder="index.html" class="w-full" value="index.html">
+                        </div>
+                        <div>
+                            <label>Video URL or Local Path (Optional)</label>
+                            <input type="text" id="field-video" placeholder="e.g. videos/demo.mp4" class="w-full">
+                        </div>
+                    </div>
+
+                    <!-- Language Tabs -->
+                    <div class="border border-white/10">
+                        <div class="flex bg-white/5 border-b border-white/10">
+                            <button type="button" onclick="switchLangTab('en')" class="lang-tab px-6 py-3 text-[10px] font-mono uppercase tracking-widest border-r border-white/10 hover:bg-white/5 bg-space-accent text-black" data-lang="en">English</button>
+                            <button type="button" onclick="switchLangTab('fr')" class="lang-tab px-6 py-3 text-[10px] font-mono uppercase tracking-widest border-r border-white/10 hover:bg-white/5" data-lang="fr">French</button>
+                            <button type="button" onclick="switchLangTab('es')" class="lang-tab px-6 py-3 text-[10px] font-mono uppercase tracking-widest border-r border-white/10 hover:bg-white/5" data-lang="es">Spanish</button>
+                            <button type="button" onclick="switchLangTab('ar')" class="lang-tab px-6 py-3 text-[10px] font-mono uppercase tracking-widest hover:bg-white/5" data-lang="ar">Arabic</button>
+                        </div>
+
+                        <div class="p-8 space-y-6" id="lang-fields">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label>Application Name</label>
+                                    <input type="text" id="name-current" class="w-full" placeholder="Public Title" maxlength="35" oninput="updateCounter('counter-name-current', this, 35)">
+                                    <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-name-current">0</span>/35</div>
+                                </div>
+                                <div>
+                                    <label>Release Tagline</label>
+                                    <input type="text" id="tagline-current" class="w-full" placeholder="v1.0.0 // Stability" maxlength="20" oninput="updateCounter('counter-tagline-current', this, 20)">
+                                    <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-tagline-current">0</span>/20</div>
+                                </div>
+                            </div>
+                            <div>
+                                <label>Project Description</label>
+                                <textarea id="description-current" rows="4" class="w-full" placeholder="Project overview..." maxlength="120" oninput="updateCounter('counter-description-current', this, 120)"></textarea>
+                                <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-description-current">0</span>/120</div>
+                            </div>
+                            <div>
+                                <label>Meta Description (SEO)</label>
+                                <textarea id="meta-current" rows="2" class="w-full" placeholder="150 chars max..." maxlength="150" oninput="updateCounter('counter-meta-current', this, 150)"></textarea>
+                                <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-meta-current">0</span>/150</div>
+                            </div>
+                            <div>
+                                <label>Video Context</label>
+                                <input type="text" id="video-desc-current" class="w-full" placeholder="Short description of the video demo" maxlength="50" oninput="updateCounter('counter-video-desc-current', this, 50)">
+                                <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-video-desc-current">0</span>/50</div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <label>Core Features</label>
+                                    <button type="button" onclick="addFeature()" class="text-[8px] font-mono text-space-accent uppercase hover:underline">+ Add Feature</button>
+                                </div>
+                                <div id="features-container" class="space-y-3">
+                                    <!-- Dynamic Features -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-white/5 p-6 border border-white/10" id="form-actions">
+                        <p class="text-[9px] font-mono text-white/30 uppercase">Status: <span id="form-status" class="text-space-accent">Idle</span></p>
+                        <div class="flex gap-4">
+                            <button type="button" onclick="deleteCurrent()" id="btn-delete" class="text-[10px] font-mono text-space-danger px-6 py-3 border border-space-danger/20 hover:bg-space-danger/10 hidden">Delete Project</button>
+                            <button type="submit" id="btn-publish" class="bg-white text-black px-10 py-3 text-[11px] font-bold tracking-widest uppercase hover:bg-space-accent transition-all hidden">Update Project</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            </div> <!-- CLOSE REGISTRY VIEW -->
+
+            <!-- SITE CONTENT VIEW -->
+            <div id="view-site" class="hidden flex flex-col gap-12">
+                
+                <!-- Logo Management -->
+                <div class="form-section space-y-6">
+                    <h3 class="text-lg font-display tracking-widest uppercase border-b border-white/10 pb-4">Global Logo</h3>
+                    <form id="logo-form" class="space-y-6">
+                        <div class="flex items-start gap-8">
+                            <div class="flex-grow">
+                                <label>Upload New Logo (Image)</label>
+                                <input type="file" id="site-logo-file" accept="image/*" class="atlas-input">
+                                <p class="text-[8px] font-mono mt-2 text-white/40">Supported formats: PNG, JPG, SVG.</p>
+                            </div>
+                            <div class="shrink-0 flex flex-col gap-2 items-center">
+                                <span class="text-[8px] font-mono text-white/40 uppercase">Current Logo</span>
+                                <div class="w-16 h-16 border border-white/20 bg-white/5 flex items-center justify-center p-2 rounded">
+                                    <img id="current-logo-preview" src="" alt="None" class="max-w-full max-h-full object-contain hidden">
+                                    <span id="no-logo-text" class="text-[8px] text-white/20 uppercase font-mono">None</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-4">
+                            <button type="submit" id="btn-update-logo" class="bg-white text-black px-8 py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-space-accent transition-all">Update Logo</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Text Content Management -->
+                <div class="form-section space-y-6">
+                    <h3 class="text-lg font-display tracking-widest uppercase border-b border-white/10 pb-4">Site Content</h3>
+                    <form id="site-content-form" class="space-y-8">
+                        
+                        <!-- Hero Section -->
+                        <div class="space-y-4">
+                            <h4 class="text-sm font-mono text-white/50 uppercase tracking-widest">Hero Section</h4>
+                            <div>
+                                <label>Main Title (Hero Title)</label>
+                                <input type="text" id="site-hero-title" class="w-full" maxlength="40" oninput="updateCounter('counter-hero-title', this, 40)">
+                                <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-hero-title">0</span>/40</div>
+                            </div>
+                        </div>
+
+                        <!-- About Us -->
+                        <div class="space-y-4 pt-4 border-t border-white/10">
+                            <h4 class="text-sm font-mono text-white/50 uppercase tracking-widest">About Us Section</h4>
+                            <div class="grid grid-cols-1 gap-6">
+                                <div>
+                                    <label>Section Title</label>
+                                    <input type="text" id="site-about-title" class="w-full" maxlength="50" oninput="updateCounter('counter-about-title', this, 50)">
+                                    <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-about-title">0</span>/50</div>
+                                </div>
+                                <div>
+                                    <label>About Us Description</label>
+                                    <textarea id="site-about-text" rows="4" class="w-full" maxlength="250" oninput="updateCounter('counter-about-text', this, 250)"></textarea>
+                                    <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-about-text">0</span>/250</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Us -->
+                        <div class="space-y-4 pt-4 border-t border-white/10">
+                            <h4 class="text-sm font-mono text-white/50 uppercase tracking-widest">Contact Section</h4>
+                            <div>
+                                <label>Section Title</label>
+                                <input type="text" id="site-contact-title" class="w-full" maxlength="50" oninput="updateCounter('counter-contact-title', this, 50)">
+                                <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-contact-title">0</span>/50</div>
+                            </div>
+                            <div>
+                                <label>Contact Text / Footer Info</label>
+                                <textarea id="site-contact-text" rows="3" class="w-full" maxlength="150" oninput="updateCounter('counter-contact-text', this, 150)"></textarea>
+                                <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-contact-text">0</span>/150</div>
+                            </div>
+                            <div>
+                                <label>Footer Copyright</label>
+                                <input type="text" id="site-footer-text" class="w-full" maxlength="50" oninput="updateCounter('counter-footer-text', this, 50)">
+                                <div class="text-[8px] font-mono text-white/30 text-right mt-1"><span id="counter-footer-text">0</span>/50</div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end pt-6 border-t border-white/10">
+                            <button type="submit" id="btn-update-site" class="bg-white text-black px-10 py-4 text-[11px] font-bold tracking-widest uppercase hover:bg-space-accent transition-all">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div> <!-- CLOSE SITE CONTENT VIEW -->
+
+            <!-- SOCIAL MEDIA LINKS VIEW -->
+            <div id="view-social" class="hidden flex flex-col gap-12">
+                <div class="form-section space-y-6">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                        <h3 class="text-lg font-display tracking-widest uppercase">Linktree Management</h3>
+                        <button onclick="addSocialLink()" class="text-[10px] font-mono text-space-accent hover:underline">+ Add New Link</button>
+                    </div>
+                    
+                    <div id="social-links-container" class="space-y-4">
+                        <!-- Dynamic Link Items -->
+                    </div>
+
+                    <div class="flex justify-end pt-6 border-t border-white/10">
+                        <button onclick="saveSocialLinks()" id="btn-save-social" class="bg-white text-black px-10 py-4 text-[11px] font-bold tracking-widest uppercase hover:bg-space-accent transition-all">Save Links Array</button>
+                    </div>
+                </div>
+            </div> <!-- CLOSE SOCIAL MEDIA LINKS VIEW -->
+
+        </div>
+    </main>
+
+</body>
+</html>

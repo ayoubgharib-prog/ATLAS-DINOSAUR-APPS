@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Preview | Atlas Apps</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            overflow: hidden;
+        }
+        .terminal-header {
+            height: 40px;
+            background: #09090b;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+            z-index: 50;
+        }
+    </style>
+  <script type="module" crossorigin src="./assets/preview-DKEVQezG.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/db-B6euXF1j.js">
+</head>
+<body>
+    <div class="terminal-header">
+        <div class="flex items-center gap-4">
+            <div class="flex gap-1.5">
+                <div class="w-2.5 h-2.5 rounded-full bg-red-500/20 border border-red-500/50"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/20 border border-yellow-500/50"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-green-500/20 border border-green-500/50"></div>
+            </div>
+            <span id="app-meta" class="text-[10px] font-bold tracking-widest text-white/40 uppercase">Connecting...</span>
+        </div>
+        <a href="javascript:history.back()" class="text-[9px] font-bold tracking-widest uppercase text-white/60 hover:text-white transition-colors border border-white/10 px-3 py-1 rounded-sm">Back</a>
+    </div>
+
+    <div class="w-full h-[calc(100vh-40px)] relative bg-black" id="preview-container">
+        <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center space-y-6 z-10 bg-black">
+            <div class="w-12 h-12 border-2 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin"></div>
+            <p class="text-[10px] tracking-[0.3em] text-cyan-500 uppercase animate-pulse">Connecting to App...</p>
+        </div>
+        <!-- Iframe for Web, Webview for Electron -->
+        <div id="frame-host" class="w-full h-full"></div>
+    </div>
+
+</body>
+</html>

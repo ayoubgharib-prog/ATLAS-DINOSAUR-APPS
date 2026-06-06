@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details | Atlas Apps</title>
+    
+    <!-- Dynamic SEO Meta Tags -->
+    <meta name="description" content="Atlas Apps Studio - Creative Digital Solutions.">
+    <meta property="og:title" content="Project Details | Atlas Apps">
+    <meta property="og:description" content="Creative Software Solutions.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ais-dev-v5gl5sf23z3aw74kqmmff3-200845825415.europe-west2.run.app/og-image.png">
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" id="schema-ld">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Atlas App",
+      "operatingSystem": "Web Browser / Windows / macOS",
+      "applicationCategory": "BusinessApplication",
+      "description": "Scientific Systems",
+      "softwareVersion": "1.0.0"
+    }
+    </script>
+    
+    <!-- Tailwind CSS (via Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Aerospace Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@900&family=Share+Tech+Mono&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                        modern: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            black: '#09090B',
+                            primary: '#ffffff',
+                            secondary: '#71717A',
+                            accent: '#22d3ee',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0E14;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            scrollbar-gutter: stable;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0E14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #22d3ee, #a855f7);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22d3ee;
+        }
+
+        /* Aerospace Visuals */
+        .header-grid {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .terminal-glow {
+            box-shadow: 0 0 40px rgba(34, 211, 238, 0.05), inset 0 0 20px rgba(34, 211, 238, 0.02);
+        }
+
+        /* Localization Strategy: Physical Consistency */
+        .rtl {
+            /* Handled by internal logic classes */
+        }
+
+        /* Force physical layout to stay left-to-right even in RTL mode */
+        .force-ltr-layout {
+            direction: ltr !important;
+        }
+
+        /* Text alignment and direction that respects language language */
+        .text-align-logic {
+            text-align: left;
+            direction: ltr;
+        }
+        .rtl .text-align-logic {
+            text-align: right;
+            direction: rtl;
+        }
+
+        /* Geometric Borders */
+        .geometric-border {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+  <script type="module" crossorigin src="./assets/landing-BdbuiOET.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/db-B6euXF1j.js">
+</head>
+<body class="font-sans">
+
+    <!-- Header / Navbar -->
+    <nav class="h-20 border-b border-white/10 flex items-center justify-between px-8 bg-space-black sticky top-0 z-50">
+        <div class="flex items-center gap-6 force-ltr-layout">
+            <a href="./index.html" class="flex items-center gap-2">
+                <img id="nav-logo-image" src="" class="h-6 md:h-8 w-auto object-contain drop-shadow-[0_0_5px_#FFD100] hidden">
+                <span id="nav-logo-text" class="font-display font-black text-sm tracking-wider flex" style="color: #FFD100; -webkit-text-stroke: 0.5px #000; text-shadow: 1px 1px 0px #000, 0 0 5px rgba(255,209,0,0.4);">
+                    ATLAS DINOSAUR APPS
+                </span>
+            </a>
+            <div class="h-8 w-px bg-white/10 hidden md:block"></div>
+            <div class="hidden md:flex flex-col">
+                <span class="text-[9px] font-mono tracking-widest text-white/40 uppercase">Studio Status</span>
+                <span class="text-[9px] font-mono tracking-widest text-space-accent uppercase">ONLINE</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-8 force-ltr-layout">
+            <a href="./admin.html" id="nav-auth-btn" class="text-[9px] font-bold tracking-[0.2em] uppercase border border-white/20 px-6 py-2.5 hover:bg-white hover:text-black transition-all">
+                Sign In
+            </a>
+            <!-- Language Switch -->
+            <button onclick="toggleLanguage()" class="group flex items-center gap-2">
+                <span class="text-[9px] font-mono tracking-widest text-white/40 uppercase">Language:</span>
+                <span id="current-lang-code" class="text-[9px] font-mono tracking-widest text-white group-hover:text-space-accent transition-colors">[ EN ]</span>
+            </button>
+            <a href="./index.html" class="text-[10px] font-bold tracking-[0.2em] uppercase border border-white/20 px-6 py-2.5 hover:bg-white hover:text-black transition-all">
+                Back to Studio
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow header-grid min-h-screen">
+        <article class="max-w-7xl mx-auto px-6 md:px-8 py-12 md:py-20">
+            
+            <!-- Hero Grid: Enforced Physical Positioning -->
+            <section class="flex flex-col lg:flex-row gap-12 lg:gap-20 force-ltr-layout mb-20 md:mb-32">
+                
+                <!-- Leading Content -->
+                <div class="lg:w-3/5 space-y-8 md:space-y-10">
+                    <header class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-[1px] bg-space-accent"></div>
+                            <span class="text-[10px] font-mono tracking-[0.4em] text-space-accent uppercase font-bold" id="app-version">v0.0.0 // Loading...</span>
+                        </div>
+                        <h1 class="text-5xl md:text-8xl font-display font-medium tracking-tighter text-align-logic" id="app-title">Loading Terminal...</h1>
+                    </header>
+
+                    <p class="text-space-secondary text-lg md:text-xl font-light leading-relaxed max-w-2xl text-align-logic" id="app-description">
+                        Loading project details. Please wait while we establish a connection and retrieve the latest dashboard interface.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 md:gap-6 pt-4" id="cta-container">
+                        <button id="init-btn" class="bg-white text-black px-8 md:px-10 py-4 md:py-5 text-[10px] md:text-[11px] font-bold tracking-[0.3em] uppercase hover:bg-space-accent transition-all w-full md:w-auto">
+                            Launch App Preview
+                        </button>
+                        <button class="border border-white/10 px-8 md:px-10 py-4 md:py-5 text-[10px] md:text-[11px] font-bold tracking-[0.3em] uppercase hover:bg-white/10 transition-all w-full md:w-auto">
+                            Case Study
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Technical Status Panel -->
+                <aside class="lg:w-2/5 flex flex-col justify-center">
+                    <div class="grid grid-cols-2 gap-px bg-white/10 border border-white/10 geometric-border">
+                        <div class="bg-space-black p-6 md:p-8 space-y-2 md:space-y-3">
+                            <span class="text-[9px] font-mono tracking-[0.2em] text-white/30 uppercase">Status</span>
+                            <p class="text-xl md:text-2xl font-display text-space-accent" id="stat-integrity">Verified</p>
+                        </div>
+                        <div class="bg-space-black p-6 md:p-8 space-y-2 md:space-y-3">
+                            <span class="text-[9px] font-mono tracking-[0.2em] text-white/30 uppercase">Speed</span>
+                            <p class="text-xl md:text-2xl font-display">Optimal</p>
+                        </div>
+                        <div class="bg-space-black p-6 md:p-8 space-y-2 md:space-y-3">
+                            <span class="text-[9px] font-mono tracking-[0.2em] text-white/30 uppercase">Env</span>
+                            <p class="text-xl md:text-2xl font-display italic">Production</p>
+                        </div>
+                        <div class="bg-space-black p-6 md:p-8 space-y-2 md:space-y-3">
+                            <span class="text-[9px] font-mono tracking-[0.2em] text-white/30 uppercase">Reliability</span>
+                            <p class="text-xl md:text-2xl font-display">100%</p>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Multimedia Showcase -->
+            <section class="space-y-20 md:space-y-32 mb-20 md:mb-32">
+                <!-- Video Demonstration -->
+                <div id="video-section" class="space-y-10 md:space-y-12">
+                    <div class="flex flex-col gap-4">
+                        <h2 class="text-[10px] font-mono tracking-[0.4em] text-space-accent uppercase font-bold">Interactive Showcase</h2>
+                        <p class="text-[9px] font-mono text-white/20 uppercase">Video Stream // Narrative Project Walkthrough</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 geometric-border overflow-hidden relative">
+                        <div id="video-container" class="w-full aspect-video">
+                            <!-- Dynamic Video or Iframe Injected Here -->
+                        </div>
+                        <div class="p-6 md:p-8 border-t border-white/10 bg-space-black">
+                            <p id="video-description" class="text-sm text-white/40 font-light text-align-logic">Video stream context pending initialization...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="space-y-10 md:space-y-12">
+                    <div class="flex flex-col gap-4">
+                        <h2 class="text-[10px] font-mono tracking-[0.4em] text-space-accent uppercase font-bold">Project Screenshots</h2>
+                        <p class="text-[9px] font-mono text-white/20 uppercase">Interface Design // Verified Application Gallery</p>
+                    </div>
+                    <div id="image-gallery" class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10 geometric-border">
+                        <!-- Dynamic Images Injected Here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview CTA -->
+            <section class="mb-32">
+                <div class="bg-white/5 border border-white/10 p-12 md:p-24 text-center space-y-10 geometric-border">
+                    <div class="space-y-4">
+                        <h2 class="text-2xl md:text-4xl font-display font-medium tracking-tighter uppercase">Interactive Preview</h2>
+                        <p class="text-space-secondary text-sm md:text-base font-light max-w-xl mx-auto uppercase tracking-widest leading-loose">
+                            Open the interactive preview to explore the application and its features in real-time.
+                        </p>
+                    </div>
+                    
+                    <button id="launch-btn" class="bg-white text-black px-12 py-6 text-[12px] font-bold tracking-[0.4em] uppercase hover:bg-space-accent transition-all group inline-flex items-center gap-4 mx-auto">
+                        <span>Open Live Preview</span>
+                        <div class="w-6 h-6 border-2 border-black/20 border-t-black rounded-full hidden group-hover:block animate-spin"></div>
+                    </button>
+                    
+                    <div class="flex justify-center gap-8 pt-6">
+                        <span class="text-[9px] font-mono text-white/20 uppercase tracking-widest">Verified Release</span>
+                        <span class="text-[9px] font-mono text-white/20 uppercase tracking-widest">Studio Certified</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Specifications Grid -->
+            <section class="space-y-12">
+                <h2 class="text-[10px] font-mono tracking-[0.4em] text-space-accent uppercase font-bold">Key Features</h2>
+                <div id="specs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 geometric-border">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="h-40 border-t border-white/5 bg-black flex flex-col items-center justify-center gap-6">
+        <div class="flex gap-12">
+            <a href="./admin.html" class="text-[8px] font-mono text-white/20 tracking-[0.4em] uppercase hover:text-space-accent transition-colors">Admin Panel</a>
+            <span class="text-[8px] font-mono text-white/20 tracking-[0.4em] uppercase">Project: ATLAS</span>
+            <span class="text-[8px] font-mono text-white/20 tracking-[0.4em] uppercase">Status: LIVE</span>
+        </div>
+        <p class="text-[9px] font-mono text-white/10 uppercase tracking-widest">Atlas Apps Studio © 2024</p>
+    </footer>
+
+</body>
+</html>
