@@ -108,9 +108,9 @@
             background: rgba(34, 211, 238, 0.05);
         }
     </style>
-  <script type="module" crossorigin src="./assets/admin-cGlg_-Tu.js"></script>
+  <script type="module" crossorigin src="./assets/admin-CV22Run4.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/db-B6euXF1j.js">
+  <link rel="modulepreload" crossorigin href="./assets/db-ClYvbvJY.js">
 </head>
 <body class="font-sans grid-bg min-h-screen">
 
@@ -209,7 +209,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-6">
+                    <div class="grid grid-cols-2 gap-6">
                         <div>
                             <label>Display Image (Cover)</label>
                             <input type="file" id="app-image-file" accept="image/*" class="atlas-input">
@@ -219,9 +219,27 @@
                             <label>Entry Point (e.g. index.html)</label>
                             <input type="text" id="field-entry" placeholder="index.html" class="w-full" value="index.html">
                         </div>
-                        <div>
-                            <label>Video URL or Local Path (Optional)</label>
-                            <input type="text" id="field-video" placeholder="e.g. videos/demo.mp4" class="w-full">
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <h3 class="text-sm uppercase tracking-widest text-space-accent">Media Links</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <label>Images (Screenshots)</label>
+                                <button type="button" onclick="addScreenshot()" class="text-[8px] font-mono text-space-accent uppercase hover:underline">+ Add Image URL</button>
+                            </div>
+                            <div id="screenshots-container" class="space-y-2"></div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <label>Videos</label>
+                                <button type="button" onclick="addVideo()" class="text-[8px] font-mono text-space-accent uppercase hover:underline">+ Add Video URL</button>
+                            </div>
+                            <div id="videos-container" class="space-y-2"></div>
                         </div>
                     </div>
 

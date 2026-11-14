@@ -26,49 +26,10 @@ var import_express = __toESM(require("express"));
 var import_path = __toESM(require("path"));
 var import_vite = require("vite");
 var import_nodemailer = __toESM(require("nodemailer"));
-var import_multer = __toESM(require("multer"));
-var import_fs = __toESM(require("fs"));
 async function startServer() {
   const app = (0, import_express.default)();
   const PORT = 3e3;
-  const uploadDir = import_path.default.join(process.cwd(), "public");
-  if (!import_fs.default.existsSync(uploadDir)) {
-    import_fs.default.mkdirSync(uploadDir, { recursive: true });
-  }
-  const storage = import_multer.default.diskStorage({
-    destination: function(req, file, cb) {
-      cb(null, uploadDir);
-    },
-    filename: function(req, file, cb) {
-      const ext = import_path.default.extname(file.originalname);
-      cb(null, file.fieldname + "-" + Date.now() + ext);
-    }
-  });
-  const upload = (0, import_multer.default)({ storage });
   app.use(import_express.default.json({ limit: "50mb" }));
-  app.post("/api/settings/upload", upload.fields([
-    { name: "appLogo", maxCount: 1 },
-    { name: "receiptLogo", maxCount: 1 },
-    { name: "appBackground", maxCount: 1 }
-  ]), (req, res) => {
-    try {
-      const files = req.files;
-      const paths = {};
-      if (files["appLogo"] && files["appLogo"].length > 0) {
-        paths.appLogo = "/" + files["appLogo"][0].filename;
-      }
-      if (files["receiptLogo"] && files["receiptLogo"].length > 0) {
-        paths.receiptLogo = "/" + files["receiptLogo"][0].filename;
-      }
-      if (files["appBackground"] && files["appBackground"].length > 0) {
-        paths.appBackground = "/" + files["appBackground"][0].filename;
-      }
-      res.json({ success: true, paths });
-    } catch (error) {
-      console.error("Upload Error:", error);
-      res.status(500).json({ error: "Failed to upload files" });
-    }
-  });
   const CATEGORIES = [
     { id: "all", name: "Tous les Articles", color: "#94A3B8" },
     { id: "boissons_chaudes", name: "Boissons Chaudes", color: "#7C2D12" },
